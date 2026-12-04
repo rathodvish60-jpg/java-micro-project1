@@ -1,0 +1,93 @@
+package movie;
+
+import java.util.*;
+
+public class MovieBooking {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static String[] movies = {
+        "Avatar 3",
+        "Pushpa 2",
+        "Kantara",
+        "KGF Chapter 2"
+    };
+
+    static int ticketPrice = 200;
+
+    public static void bookTickets() {
+
+        System.out.println("\n--- SELECT MOVIE ---");
+
+        for (int i = 0; i < movies.length; i++) {
+            System.out.println((i + 1) + ". " + movies[i]);
+        }
+
+        System.out.print("Select Movie: ");
+        int movie = sc.nextInt();
+
+        if (movie < 1 || movie > movies.length) {
+            System.out.println("Invalid Movie!");
+            return;
+        }
+
+        sc.nextLine();
+
+        System.out.print("Enter Theatre Name: ");
+        String theatre = sc.nextLine();
+
+        System.out.print("Enter Theatre Location: ");
+        String location = sc.nextLine();
+
+        String[] timings = {
+            "10:00 AM", "1:30 PM",
+            "6:00 PM", "9:30 PM"
+        };
+
+        System.out.println("\n--- SHOW TIMINGS ---");
+
+        for (int i = 0; i < timings.length; i++) {
+            System.out.println((i + 1) + ". " + timings[i]);
+        }
+
+        System.out.print("Select Show: ");
+        int show = sc.nextInt();
+
+        if (show < 1 || show > 4) {
+            System.out.println("Invalid Show!");
+            return;
+        }
+
+        System.out.print("Enter Number of Tickets: ");
+        int quantity = sc.nextInt();
+
+        if (quantity <= 0) {
+            System.out.println("Invalid Quantity!");
+            return;
+        }
+
+        sc.nextLine();
+
+        ArrayList<String> seats = new ArrayList<>();
+
+        for (int i = 0; i < quantity; i++) {
+            System.out.print("Enter Seat Number " + (i + 1) + ": ");
+            seats.add(sc.nextLine());
+        }
+
+        int amount = quantity * ticketPrice;
+
+        String order = "Movie: " + movies[movie - 1]
+                + " | Theatre: " + theatre
+                + " | Location: " + location
+                + " | Show: " + timings[show - 1]
+                + " | Seats: " + seats
+                + " | Tickets: " + quantity
+                + " | Amount: Rs." + amount;
+
+        Bill.addOrder(order, amount);
+
+        System.out.println("\nMovie Tickets Booked Successfully!");
+        System.out.println("Ticket Amount: Rs." + amount);
+    }
+}
